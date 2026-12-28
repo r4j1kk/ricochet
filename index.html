@@ -2018,8 +2018,8 @@ const BESTIARY = [
 { id: 'mimic', name: 'Reliquary Mimic', role: 'Gilded Ambush', hp: 148, spd: 152, dmg: 24, r: 20, xp: 30, gold: 28, lore: 'Brass jaws pretending to be mercy until a boot draws close.', notes: 'Huge gold bounty! Slay it fast before it corners you.' },
 { id: 'brute', name: 'Horned Brute', role: 'Elite Ravager', hp: 325, spd: 114, dmg: 35, r: 26, xp: 56, gold: 12, lore: 'Magma-veined fiend draped in broken chains and cyan elite sigils.', notes: 'Pounds through hallways dropping gold and healing.' },
 { id: 'cultist', name: 'Lantern Cultist', role: 'Ember Priest', hp: 132, spd: 104, dmg: 22, r: 19, xp: 32, gold: 7, lore: 'Hooded keeper swinging caged fireballs from rusted chains.', notes: 'Spreads bouncing triplets of amber fire across rooms.' },
-{ id: 'overlord', name: 'Lord Ravenscroft', role: 'Estate Boss', hp: 4800, spd: 122, dmg: 38, r: 32, xp: 260, gold: 90, lore: 'Sovereign of the estate. His cloak swallows lanterns and hope alike.', notes: 'Guaranteed Reliquary Chest! Parry his crimson crescent volleys.' },
-{ id: 'malakor', name: 'Seraphim Malakor', role: 'Final Boss', hp: 10800, spd: 138, dmg: 42, r: 38, xp: 600, gold: 250, lore: 'The eclipsed angel who crowned Lord Ravenscroft and bathed the estate in perpetual midnight.', notes: 'Three-phase duel: dodge Eclipse Sky Pillars and parry his solar-crimson feather blades!' }
+{ id: 'overlord', name: 'Lord Ravenscroft', role: 'Estate Boss', hp: 3500, spd: 118, dmg: 32, r: 32, xp: 260, gold: 90, lore: 'Sovereign of the estate. His cloak swallows lanterns and hope alike.', notes: 'Guaranteed Reliquary Chest! Parry his crimson crescent volleys.' },
+{ id: 'malakor', name: 'Seraphim Malakor', role: 'Final Boss', hp: 7600, spd: 132, dmg: 35, r: 38, xp: 600, gold: 250, lore: 'The eclipsed angel who crowned Lord Ravenscroft and bathed the estate in perpetual midnight.', notes: 'Three-phase duel: dodge Eclipse Sky Pillars and parry his solar-crimson feather blades!' }
 ];
 
 const POWERUPS = [
@@ -6407,12 +6407,12 @@ const horde = this.postOverlordHorde;
 const hordeElapsed = horde ? Math.max(0, this.runTime - (this.overlordDefeatedAt || this.runTime)) : 0;
 const hordeRamp = clamp((hordeElapsed - 3.5) / 90, 0, 1); // 3.5s breather, then smooth 90s buildup
 const rate = bossAlive
-? ramp.spawnRate * this.diffObj.spawnM * 0.14
+? ramp.spawnRate * this.diffObj.spawnM * 0.05
 : horde
 ? (hordeElapsed < 3.5 ? 0 : lerp(0.42, 1.15, hordeRamp) * Math.min(1.25, this.diffObj.spawnM))
 : ramp.spawnRate * this.diffObj.spawnM;
-const minLive = bossAlive ? 2 : horde ? 0 : ramp.minLive;
-const maxCap = bossAlive ? 6 : horde ? 14 : 125;
+const minLive = bossAlive ? 0 : horde ? 0 : ramp.minLive;
+const maxCap = bossAlive ? 2 : horde ? 14 : 125;
 this.spawnAcc += dt * rate;
 
 while (this.spawnAcc >= 1 || this.enemies.length < minLive) {
@@ -6452,7 +6452,6 @@ this.overlordSpawned = true;
 this.bossOmenPlayed = false;
 this.pruneWeakOffcam = true;
 this.spawnEnemy('overlord', true);
-this.spawnEnemy(Math.random() < 0.5 ? 'knight_dark' : 'gargoyle', false);
 this.toast('LORD RAVENSCROFT DESCENDS!');
 this.sfx.bossSpawn('overlord');
 this.music.setMode('boss');
@@ -6848,7 +6847,7 @@ if (e.id === 'malakor') {
 const hpPct = e.hp / e.maxHp;
 if (!e.p2Said && hpPct <= 0.665) {
 e.p2Said = true;
-e.phaseInvuln = 1.35;
+e.phaseInvuln = 0.95;
 this.queueDialogue('Seraphim Malakor', 'Phase II · Eclipse Unleashed', 'Impressive... Then let the sky itself burn for your defiance!', 'malakor', 4.8);
 this.addShake(11);
 this.rings.push({ x: e.x, y: e.y, r: 14, maxR: 280, life: 0.72, max: 0.72, col: '#ffbe3b', lw: 6 });
@@ -6857,7 +6856,7 @@ this.sfx.bossPhaseShield();
 }
 if (!e.p3Said && hpPct <= 0.335) {
 e.p3Said = true;
-e.phaseInvuln = 1.45;
+e.phaseInvuln = 1.05;
 this.queueDialogue('Seraphim Malakor', 'Phase III · Final Eclipse', 'ENOUGH! Shatter, mortal — WITNESS THE FINAL ECLIPSE!', 'malakor', 5.0);
 this.addShake(14);
 this.rings.push({ x: e.x, y: e.y, r: 16, maxR: 330, life: 0.8, max: 0.8, col: '#ff2e4d', lw: 7 });
@@ -6920,8 +6919,8 @@ if (!quiet && Math.random() < 0.35) this.addPopup(e.x + rand(-10, 10), e.y - e.r
 return;
 }
 if (e.boss) {
-const resist = e.id === 'malakor' ? 0.68 : 0.72;
-const hitCap = e.maxHp * (e.id === 'malakor' ? 0.04 : 0.055);
+const resist = e.id === 'malakor' ? 0.8 : 0.85;
+const hitCap = e.maxHp * (e.id === 'malakor' ? 0.055 : 0.07);
 dmg = Math.min(dmg * resist, hitCap);
 }
 if (e.id === 'malakor') {
@@ -7299,7 +7298,7 @@ const z = this.zones[i]; z.life -= dt;
 if (z.life <= 0) { this.zones.splice(i, 1); continue; }
 if (z.kind === 'solar' && z.dmg > 0) {
 for (const e of this.enemies) {
-if (!e.dead && dist(z.x, z.y, e.x, e.y) < z.r + e.r) this.damageEnemy(e, (e.boss ? z.dmg * 0.55 : z.dmg) * dt, false, true);
+if (!e.dead && dist(z.x, z.y, e.x, e.y) < z.r + e.r) this.damageEnemy(e, (e.boss ? z.dmg * 0.72 : z.dmg) * dt, false, true);
 }
 
 }
@@ -8716,32 +8715,43 @@ g.restore();
 
 }
 
-// Spinning Silver Boomerang Crosses with luminous motion trails (larger & slower so the cross reads clearly!)
+// Spinning Silver Boomerang Crosses — true ornate Latin Cross (long stem + high crossbar!)
 for (const cr of this.crosses) {
 if (cr.trail && cr.trail.length > 1) {
 g.save();
-g.strokeStyle = 'rgba(180,228,255,0.34)'; g.lineWidth = 5; g.lineCap = 'round';
+g.strokeStyle = 'rgba(180,228,255,0.32)'; g.lineWidth = 4.5; g.lineCap = 'round';
 g.beginPath(); cr.trail.forEach((pt, idx) => idx === 0 ? g.moveTo(pt.x, pt.y) : g.lineTo(pt.x, pt.y)); g.stroke();
-g.strokeStyle = 'rgba(255,246,214,0.45)'; g.lineWidth = 1.8;
+g.strokeStyle = 'rgba(255,246,214,0.42)'; g.lineWidth = 1.6;
 g.beginPath(); cr.trail.forEach((pt, idx) => idx === 0 ? g.moveTo(pt.x, pt.y) : g.lineTo(pt.x, pt.y)); g.stroke();
 g.restore();
 }
 g.save(); g.translate(cr.x, cr.y);
-// Soft subtle silver halo arc
-g.strokeStyle = 'rgba(200,235,255,0.42)'; g.lineWidth = 1.8;
-g.beginPath(); g.arc(0, 0, 22, cr.rot, cr.rot + Math.PI * 1.15); g.stroke();
-g.rotate(cr.rot); g.scale(1.32, 1.32);
-g.fillStyle = '#f2f9ff'; g.strokeStyle = '#2d4766'; g.lineWidth = 1.8;
-// Ornate flared silver boomerang cross
+// Soft subtle silver spin arc
+g.strokeStyle = 'rgba(200,235,255,0.4)'; g.lineWidth = 1.8;
+g.beginPath(); g.arc(0, 2, 24, cr.rot, cr.rot + Math.PI * 1.1); g.stroke();
+g.rotate(cr.rot); g.scale(1.22, 1.22);
+// True Gothic Latin Cross silhouette (short upper arm, high crossbar, long lower stem!)
+g.fillStyle = '#eef7ff'; g.strokeStyle = '#253d59'; g.lineWidth = 1.9; g.lineJoin = 'round';
 g.beginPath();
-g.moveTo(-4.2, -16); g.lineTo(4.2, -16); g.lineTo(2.9, -4.2); g.lineTo(15, -4.6); g.lineTo(15, 4.6);
-g.lineTo(2.9, 4.2); g.lineTo(4.2, 16); g.lineTo(-4.2, 16); g.lineTo(-2.9, 4.2); g.lineTo(-15, 4.6);
-g.lineTo(-15, -4.6); g.lineTo(-2.9, -4.2); g.closePath(); g.fill(); g.stroke();
-// Inner silver bevel ridge
-g.strokeStyle = '#9ec6ea'; g.lineWidth = 1.1;
-g.beginPath(); g.moveTo(0, -12.5); g.lineTo(0, 12.5); g.moveTo(-11.5, 0); g.lineTo(11.5, 0); g.stroke();
-g.fillStyle = '#e0b85c'; g.strokeStyle = '#4a310a'; g.lineWidth = 0.9;
-g.beginPath(); g.arc(0, 0, 3.4, 0, Math.PI * 2); g.fill(); g.stroke();
+// Top arm (flared gothic cap)
+g.moveTo(-4.4, -14.5); g.lineTo(4.4, -14.5); g.lineTo(3.0, -7.2);
+// Right crossbar arm (high up on the shaft!)
+g.lineTo(12.2, -8.0); g.lineTo(12.2, 0.2); g.lineTo(3.0, -0.6);
+// Long lower stem (flared pointed base)
+g.lineTo(4.2, 21.5); g.lineTo(0, 24.5); g.lineTo(-4.2, 21.5);
+// Left crossbar arm
+g.lineTo(-3.0, -0.6); g.lineTo(-12.2, 0.2); g.lineTo(-12.2, -8.0);
+g.lineTo(-3.0, -7.2); g.closePath();
+g.fill(); g.stroke();
+// Engraved golden inner cross inlay
+g.strokeStyle = '#e0b85c'; g.lineWidth = 1.5;
+g.beginPath();
+g.moveTo(0, -11.5); g.lineTo(0, 19.5);
+g.moveTo(-9.2, -3.9); g.lineTo(9.2, -3.9);
+g.stroke();
+// Ruby-gold sacred heart jewel at the high crossbar intersection
+g.fillStyle = '#dc3a4c'; g.strokeStyle = '#ffd166'; g.lineWidth = 1.1;
+g.beginPath(); g.arc(0, -3.9, 2.7, 0, Math.PI * 2); g.fill(); g.stroke();
 g.restore();
 }
 // Arcing Lobbed Sunlight Grenades with shadow & spinning solar orb!
