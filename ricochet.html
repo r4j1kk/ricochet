@@ -1986,9 +1986,11 @@ const DIFF_MODES = [
 ];
 
 const RUN_MODS = [
-{ id: 'hurry', name: 'Hurry 2×', bracket: 'Fast Clock', desc: 'Survival clock advances twice as fast — Reaper arrives at 03:00!' },
-{ id: 'hyper', name: 'Hyper', bracket: 'Frenzied Pace', desc: 'Faster monsters, bullets, and player speed for +35% gold gain.' },
-{ id: 'endless', name: 'Endless', bracket: 'Unending Night', desc: 'Continue the vigil indefinitely after facing the Eclipse Sovereign.' }
+{ id: 'hurry', name: 'Hurry 2×', bracket: 'Fast Clock', desc: 'Clock runs 2× faster — Lord Ravenscroft descends at 01:00 real time (+20% gold).' },
+{ id: 'hyper', name: 'Hyper', bracket: 'Frenzied Pace', desc: 'Monsters, shots & hunter move +28% faster for +35% gold.' },
+{ id: 'glass', name: 'Glass Cannon', bracket: 'High Risk', desc: '+45% weapon DMG & +25% gold, but -30% max HP.' },
+{ id: 'bloodmoon', name: 'Blood Moon', bracket: 'Relentless', desc: '2× elite chance, +22% faster spawns & +40% gold.' },
+{ id: 'endless', name: 'Endless', bracket: 'Unending Night', desc: 'After defeating Seraphim Malakor, keep fighting escalating waves indefinitely.' }
 ];
 
 const ESTATES = [
@@ -2088,9 +2090,9 @@ crit: `<svg viewBox="0 0 120 72"><polygon points="60,8 69,28 92,28 73,41 80,62 6
 shield: `<svg viewBox="0 0 120 72"><path d="M60 10 L88 22 V38 C88 52 74 60 60 64 C46 60 32 52 32 38 V22 Z" fill="rgba(120,180,255,0.22)" stroke="#b6dcff" stroke-width="2.5"/><text x="60" y="42" fill="#fff" font-size="11" font-family="monospace" text-anchor="middle">MAX</text></svg>`,
 garlic: `<svg viewBox="0 0 120 72"><circle cx="60" cy="36" r="26" fill="rgba(142,224,138,0.14)" stroke="#8ee08a" stroke-width="2" stroke-dasharray="6 4"><animate attributeName="r" values="20;28;20" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="60" cy="36" r="9" fill="#e8ffe0" stroke="#4f8c56" stroke-width="2"/></svg>`,
 bible: `<svg viewBox="0 0 120 72"><circle cx="60" cy="36" r="24" fill="none" stroke="rgba(240,210,149,0.35)" stroke-dasharray="4 4"/><g><animateTransform attributeName="transform" type="rotate" from="0 60 36" to="360 60 36" dur="4s" repeatCount="indefinite"/><rect x="52" y="6" width="16" height="12" rx="2" fill="#c9a461" stroke="#fff4dd" stroke-width="1"/><rect x="52" y="54" width="16" height="12" rx="2" fill="#c9a461" stroke="#fff4dd" stroke-width="1"/></g><circle cx="60" cy="36" r="6" fill="#fff2d2"/></svg>`,
-cross: `<svg viewBox="0 0 120 72"><g transform="translate(60,36)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2.2s" repeatCount="indefinite"/><rect x="-4" y="-22" width="8" height="44" rx="2" fill="#e8f2ff"/><rect x="-15" y="-10" width="30" height="8" rx="2" fill="#e8f2ff"/></g></g></svg>`,
+cross: `<svg viewBox="0 0 120 72"><g transform="translate(60,36)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3.6s" repeatCount="indefinite"/><path d="M-4,-15 L4,-15 L2.8,-8 L12,-8.5 L12,-0.5 L2.8,-1 L4,20 L0,23 L-4,20 L-2.8,-1 L-12,-0.5 L-12,-8.5 L-2.8,-8 Z" fill="#eef7ff" stroke="#253d59" stroke-width="1.6" stroke-linejoin="round"/><line x1="0" y1="-12" x2="0" y2="18" stroke="#e0b85c" stroke-width="1.5"/><line x1="-9" y1="-4.5" x2="9" y2="-4.5" stroke="#e0b85c" stroke-width="1.5"/><circle cx="0" cy="-4.5" r="2.6" fill="#dc3a4c" stroke="#ffd166" stroke-width="1"/></g></g></svg>`,
 lightning: `<svg viewBox="0 0 120 72"><polyline points="68,6 44,34 62,34 48,66 80,28 60,28" fill="#7ce8ff" stroke="#fff" stroke-width="1.5"/></svg>`,
-lancet: `<svg viewBox="0 0 120 72"><circle cx="60" cy="36" r="24" fill="rgba(120,220,255,0.14)" stroke="#7ce8ff" stroke-width="2.5"/><line x1="60" y1="36" x2="60" y2="18" stroke="#fff" stroke-width="2.5"><animateTransform attributeName="transform" type="rotate" from="0 60 36" to="360 60 36" dur="3s" repeatCount="indefinite"/></line><line x1="60" y1="36" x2="74" y2="36" stroke="#7ce8ff" stroke-width="2"/></svg>`,
+lancet: `<svg viewBox="0 0 120 72"><circle cx="60" cy="36" r="25" fill="rgba(16,42,68,0.45)" stroke="#7ce8ff" stroke-width="2.6"/><circle cx="60" cy="36" r="21" fill="none" stroke="#dcc078" stroke-width="1.2"/><g stroke="#daf7ff" stroke-width="1.6"><line x1="60" y1="12" x2="60" y2="17"/><line x1="60" y1="55" x2="60" y2="60"/><line x1="36" y1="36" x2="41" y2="36"/><line x1="79" y1="36" x2="84" y2="36"/></g><line x1="60" y1="36" x2="60" y2="18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 60 36" to="360 60 36" dur="4s" repeatCount="indefinite"/></line><line x1="60" y1="36" x2="73" y2="36" stroke="#7ce8ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="36" r="3" fill="#e0b85c"/></svg>`,
 laurel: `<svg viewBox="0 0 120 72"><circle cx="60" cy="36" r="22" fill="rgba(210,148,255,0.16)" stroke="#d9a6ff" stroke-width="3"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.4s" repeatCount="indefinite"/></circle><circle cx="60" cy="36" r="8" fill="#fff2d2"/></svg>`,
 wand: `<svg viewBox="0 0 120 72"><line x1="20" y1="52" x2="62" y2="26" stroke="#c9a461" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="20" r="8" fill="#ff9e44"><animate attributeName="r" values="6;11;6" dur="1s" repeatCount="indefinite"/></circle><path d="M78 24 Q102 22 104 44" fill="none" stroke="#ff7048" stroke-width="2.5" stroke-dasharray="5 3"/></svg>`,
 boots: `<svg viewBox="0 0 120 72"><path d="M22 44 L54 44 L76 26 L90 26" fill="none" stroke="#9cf0ff" stroke-width="3" stroke-dasharray="8 4"/><polygon points="88,18 106,26 88,34" fill="#9cf0ff"/></svg>`,
@@ -4037,7 +4039,7 @@ this.time = 0;
 
 this.lastNow = performance.now();
 this.diff = this.meta.diff || 'cursed';
-this.mods = { hurry: false, hyper: false, endless: false };
+this.mods = { hurry: false, hyper: false, endless: false, glass: false, bloodmoon: false };
 this.coop = false;
 this.autoFire = false;
 this.voteMap = ESTATES[0].id;
@@ -4176,9 +4178,10 @@ const surv = this.meta.survivor;
 const diff = DIFF_MODES.find(d => d.id === this.diff) || DIFF_MODES[1];
 this.diffObj = diff;
 const hyper = this.mods.hyper ? 1.28 : 1;
+const modGoldMult = (this.mods.hurry ? 1.2 : 1) * (this.mods.hyper ? 1.35 : 1) * (this.mods.glass ? 1.25 : 1) * (this.mods.bloodmoon ? 1.4 : 1);
 
 this.stats = {
-dmg: (1 + this.puLv('might') * 0.08) * (surv === 'valen' ? 1.15 : 1),
+dmg: (1 + this.puLv('might') * 0.08) * (surv === 'valen' ? 1.15 : 1) * (this.mods.glass ? 1.45 : 1),
 shots: 0, magBonus: 0, reloadT: 1,
 fireCd: Math.max(CAPS.fireCd, 1 / (1 + this.puLv('haste') * 0.06)),
 bSpd: Math.min(CAPS.bSpd, 1 * hyper), maxBounces: 0, bounceMult: 0,
@@ -4189,7 +4192,7 @@ armor: Math.min(CAPS.armor, this.puLv('armor') + (surv === 'rook' ? 2 : 0)),
 regen: 0.9, lifesteal: 0,
 magnet: Math.min(CAPS.magnet, 90 + this.puLv('magnet') * 28),
 xpMult: Math.min(CAPS.xpMult, 1 + this.puLv('magnet') * 0.05),
-greed: (1 + this.puLv('greed') * 0.15) * (this.mods.hyper ? 1.35 : 1) * diff.goldM,
+greed: (1 + this.puLv('greed') * 0.15) * modGoldMult * diff.goldM,
 cdMult: 1, durMult: 1, areaMult: surv === 'mara' ? 1.18 : 1, solarR: 118,
 silverAlchemy: false, silverLv: 0, garlicAlchemy: false, garlicLv: 0, solarAlchemy: false, solarWallLv: 0
 };
@@ -4200,7 +4203,8 @@ this.wpnAmmo = WEAPONS.map(w => w.mag);
 this.wpnReloadT = WEAPONS.map(() => 0);
 
 const sp = this.estate.spawn || { x: this.estate.W / 2, y: this.estate.H / 2 };
-const maxHp = 110 + this.puLv('vitality') * 18 + (surv === 'valen' ? 20 : 0);
+const baseHp = 110 + this.puLv('vitality') * 18 + (surv === 'valen' ? 20 : 0);
+const maxHp = Math.max(50, Math.round(baseHp * (this.mods.glass ? 0.7 : 1)));
 this.player = {
 x: sp.x, y: sp.y, vx: 0, vy: 0,
 r: 15, aim: -Math.PI / 2, hp: maxHp, maxHp, hpTrail: maxHp,
@@ -4242,7 +4246,7 @@ r: rand(1.1, 2.9), ph: rand(0, Math.PI * 2), warm: Math.random() < 0.5
 }));
 
 this.runTime = 0; this.kills = 0; this.goldEarned = 0;
-this.spawnAcc = 0; this.reaperSpawned = false;
+this.spawnAcc = 0;
 this.siphonKills = 0; this.solarChargeKills = 0; this.worldDropT = 18; this.chestSpawnT = rand(48, 70); this.healMoteT = 0; this.sconceEmberT = 0;
 this.shake = 0; this.hitstop = 0; this.slowMo = 0; this.dodgeFlash = 0; this.pruneWeakOffcam = false; this.sandeSeq = 0;
 this.selfDanger = false;
@@ -4251,7 +4255,6 @@ this.death = null;
 this.draftChoices = []; this.draftTimer = 12; this.pendingDrafts = 0;
 this.nextBossTime = 120;
 this.bossOmenPlayed = false;
-this.reaperOmenPlayed = false;
 this.overlordSpawned = false;
 this.overlordDefeated = false;
 this.overlordDefeatedAt = 0;
@@ -4260,6 +4263,7 @@ this.finalGraceActive = false;
 this.finalSpawnAt = 0;
 this.finalBossSpawned = false;
 this.finalBossDefeated = false;
+this.endlessActive = false;
 this.eclipsePillars = [];
 this.dlgQueue = [];
 this.dlgTimer = 0;
@@ -4361,6 +4365,14 @@ wake(); this.sfx.seal();
 document.getElementById('victory-screen').classList.add('hidden');
 this.showScreen('hud');
 this.mods.endless = true;
+this.endlessActive = true;
+this.finalBossDefeated = false;
+this.finalBossSpawned = true;
+this.finalGraceActive = false;
+this.postOverlordHorde = false;
+this.slowMo = 0;
+this.cam.zoom = 1;
+this.player.invT = 2.0;
 this.state = 'PLAYING';
 this.music.setMode('combat');
 this.toast('ENDLESS VIGIL — SURVIVE AS LONG AS YOU CAN!');
@@ -5144,14 +5156,20 @@ el.innerHTML = BIND_LABELS.map(([k, lbl]) => `
 <div class="bind-row">
 <span>${lbl}</span>
 <button type="button" class="bind-btn${this.listeningBind === k ? ' listening' : ''}" data-bind="${k}">${this.listeningBind === k ? 'Press key...' : (this.binds[k] || DEFAULT_BINDS[k])}</button>
-</div>`).join('');
+</div>`).join('') + `
+<div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(201,164,97,0.22);font-size:0.78rem;opacity:0.8;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;">
+<span><b>M</b> — Full Estate Map</span>
+<span><b>Tab / I</b> — Inventory</span>
+<span><b>1–4</b> — Switch Weapon</span>
+<span><b>Esc</b> — Pause / Close</span>
+</div>`;
 el.querySelectorAll('.bind-btn').forEach(btn => {
 btn.onclick = () => { this.listeningBind = btn.dataset.bind; this.renderBinds(); };
 });
 }
 
 // =========================================================================
-// RELIC DRAFT (Level 1 start + every 5 levels, 12s Fuse + Roulette)
+// RELIC DRAFT (Level 1 start + every 2 levels, 12s Fuse + Roulette)
 // =========================================================================
 getUpgradeLv(u) {
 if (!u) return 0;
@@ -6398,19 +6416,21 @@ this.toast('Silence falls... Lord Ravenscroft approaches!');
 this.sfx.bossOmen('overlord');
 }
 
-const pauseSpawns = overlordSoon || this.finalGraceActive || this.finalBossSpawned;
+const pauseSpawns = overlordSoon || this.finalGraceActive || (this.finalBossSpawned && !this.endlessActive);
 if (pauseSpawns) {
 this.spawnAcc = 0;
 } else {
 // When Lord Ravenscroft is alive: small tough escort. When post-Overlord pre-5:00 horde: slow, steady difficult buildup (never bursts!)
+const bmMult = this.mods.bloodmoon ? 1.22 : 1;
+const bmElite = this.mods.bloodmoon ? 2.0 : 1;
 const horde = this.postOverlordHorde;
 const hordeElapsed = horde ? Math.max(0, this.runTime - (this.overlordDefeatedAt || this.runTime)) : 0;
 const hordeRamp = clamp((hordeElapsed - 3.5) / 90, 0, 1); // 3.5s breather, then smooth 90s buildup
 const rate = bossAlive
 ? ramp.spawnRate * this.diffObj.spawnM * 0.05
 : horde
-? (hordeElapsed < 3.5 ? 0 : lerp(0.42, 1.15, hordeRamp) * Math.min(1.25, this.diffObj.spawnM))
-: ramp.spawnRate * this.diffObj.spawnM;
+? (hordeElapsed < 3.5 ? 0 : lerp(0.42, 1.15, hordeRamp) * Math.min(1.25, this.diffObj.spawnM)) * bmMult
+: ramp.spawnRate * this.diffObj.spawnM * bmMult;
 const minLive = bossAlive ? 0 : horde ? 0 : ramp.minLive;
 const maxCap = bossAlive ? 2 : horde ? 14 : 125;
 this.spawnAcc += dt * rate;
@@ -6420,11 +6440,11 @@ if (this.enemies.length >= maxCap) { this.spawnAcc = 0; break; }
 this.spawnAcc = Math.max(0, this.spawnAcc - 1);
 if (bossAlive) {
 const toughPool = ['knight_dark', 'gargoyle', 'werewolf', 'cultist', 'vampire'];
-this.spawnEnemy(toughPool[Math.floor(Math.random() * toughPool.length)], Math.random() < 0.15);
+this.spawnEnemy(toughPool[Math.floor(Math.random() * toughPool.length)], Math.random() < Math.min(0.6, 0.15 * bmElite));
 } else if (horde) {
 // Post-Ravenscroft pre-5:00 slow, steady difficult mobs (no instant burst!)
 const hardPool = ['werewolf', 'gargoyle', 'frankenstein', 'knight_dark', 'cultist', 'brute', 'witch', 'plague', 'mimic', 'vampire'];
-this.spawnEnemy(hardPool[Math.floor(Math.random() * hardPool.length)], Math.random() < 0.18);
+this.spawnEnemy(hardPool[Math.floor(Math.random() * hardPool.length)], Math.random() < Math.min(0.6, 0.18 * bmElite));
 break; // strictly 1 mob per spawn tick!
 } else {
 // Balanced tiered wave progression: weaker mobs phase out completely as higher tiers rise!
@@ -6440,7 +6460,7 @@ pool = ['ghost', 'banshee', 'werewolf', 'werewolf', 'plague', 'witch', 'mimic', 
 } else {
 pool = ['werewolf', 'gargoyle', 'frankenstein', 'frankenstein', 'knight_dark', 'knight_dark', 'cultist', 'brute', 'brute', 'witch', 'plague', 'mimic', 'vampire'];
 }
-this.spawnEnemy(pool[Math.floor(Math.random() * pool.length)], Math.random() < ramp.eliteChance);
+this.spawnEnemy(pool[Math.floor(Math.random() * pool.length)], Math.random() < Math.min(0.75, ramp.eliteChance * bmElite));
 }
 if (this.spawnAcc < 1) break;
 }
