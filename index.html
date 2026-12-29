@@ -4264,6 +4264,7 @@ this.finalSpawnAt = 0;
 this.finalBossSpawned = false;
 this.finalBossDefeated = false;
 this.endlessActive = false;
+this.endlessStartedAt = 0;
 this.eclipsePillars = [];
 this.dlgQueue = [];
 this.dlgTimer = 0;
@@ -4366,6 +4367,8 @@ document.getElementById('victory-screen').classList.add('hidden');
 this.showScreen('hud');
 this.mods.endless = true;
 this.endlessActive = true;
+this.endlessStartedAt = this.runTime;
+this.spawnAcc = 0;
 this.finalBossDefeated = false;
 this.finalBossSpawned = true;
 this.finalGraceActive = false;
@@ -6426,13 +6429,18 @@ const bmElite = this.mods.bloodmoon ? 2.0 : 1;
 const horde = this.postOverlordHorde;
 const hordeElapsed = horde ? Math.max(0, this.runTime - (this.overlordDefeatedAt || this.runTime)) : 0;
 const hordeRamp = clamp((hordeElapsed - 3.5) / 90, 0, 1); // 3.5s breather, then smooth 90s buildup
+const endless = this.endlessActive;
+const endlessElapsed = endless ? Math.max(0, this.runTime - (this.endlessStartedAt || this.runTime)) : 0;
+const endlessRamp = clamp((endlessElapsed - 3.0) / 75, 0, 1); // 3s breather after Continue, then smooth 75s ramp
 const rate = bossAlive
 ? ramp.spawnRate * this.diffObj.spawnM * 0.05
 : horde
 ? (hordeElapsed < 3.5 ? 0 : lerp(0.42, 1.15, hordeRamp) * Math.min(1.25, this.diffObj.spawnM)) * bmMult
+: endless
+? (endlessElapsed < 3.0 ? 0 : lerp(0.45, Math.max(2.6, ramp.spawnRate), endlessRamp) * Math.min(1.35, this.diffObj.spawnM)) * bmMult
 : ramp.spawnRate * this.diffObj.spawnM * bmMult;
-const minLive = bossAlive ? 0 : horde ? 0 : ramp.minLive;
-const maxCap = bossAlive ? 2 : horde ? 14 : 125;
+const minLive = bossAlive ? 0 : (horde || endless) ? 0 : ramp.minLive;
+const maxCap = bossAlive ? 2 : horde ? 14 : endless ? Math.round(lerp(10, 125, endlessRamp)) : 125;
 this.spawnAcc += dt * rate;
 
 while (this.spawnAcc >= 1 || this.enemies.length < minLive) {
@@ -6461,6 +6469,7 @@ pool = ['ghost', 'banshee', 'werewolf', 'werewolf', 'plague', 'witch', 'mimic', 
 pool = ['werewolf', 'gargoyle', 'frankenstein', 'frankenstein', 'knight_dark', 'knight_dark', 'cultist', 'brute', 'brute', 'witch', 'plague', 'mimic', 'vampire'];
 }
 this.spawnEnemy(pool[Math.floor(Math.random() * pool.length)], Math.random() < Math.min(0.75, ramp.eliteChance * bmElite));
+if (endless) break; // strictly 1 mob per spawn tick after Continue!
 }
 if (this.spawnAcc < 1) break;
 }
